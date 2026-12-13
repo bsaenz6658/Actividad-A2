@@ -1,0 +1,1319 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" xmlns:kie="https://kie.org/dmn/extensions/1.0" xmlns:aletyx="https://aletyx.ai/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="https://unir.net/dmn/movisur/reserva_resolucion" id="_3331CD63-1149-48F0-8274-1424EEE20459" name="S5_MOVISUR_ACT2_BSS">
+  <extensionElements>
+    <aletyx:testScenarios version="1.0">
+      <aletyx:testScenario id="_1B8CA58E-EB49-42B6-B2C1-787A0283C21D" name="Test 1">
+        <aletyx:inputs>{}</aletyx:inputs>
+      </aletyx:testScenario>
+    </aletyx:testScenarios>
+  </extensionElements>
+  <itemDefinition id="_47E98289-00DD-410D-9F30-693CF6631298" name="tCancelacion" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <typeRef>string</typeRef>
+    <allowedValues id="_D050E27D-6411-499A-8054-67AB157D5067" kie:constraintType="enumeration">
+      <text>&quot;Cancelado&quot;, &quot;No presentado&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="_19D812C6-41C6-4AEF-B070-A2D962E348D3" name="tDevolucion" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <description>tDevolucion</description>
+    <itemComponent id="_423EE169-AC2E-4511-9BFA-F6AD06929581" name="precio_penalizacion" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_D7F76934-8BF9-462A-B876-A46E1E6D517C" name="precio_devolucion" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_A7FEAB4D-8A2D-4A34-89C1-983974203EF1" name="tFidelizacion" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_2DC34E4D-4F1C-4A6E-97C6-00EEA5E20A58" kie:constraintType="enumeration">
+      <text>&quot;Ninguno&quot;, &quot;Plata&quot;, &quot;Oro&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_EB29FB6C-3D0C-4AB1-A231-AF830C793C40" name="tCobertura" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_E7F10020-07C7-4940-B6F7-2C300115F082" kie:constraintType="enumeration">
+      <text>&quot;Basica&quot;, &quot;Total&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_E5C5596B-90BA-42C3-9394-5503C1141388" name="tCategoria" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_E34B0A30-5575-4AE1-9886-D719C7D3886A">
+      <text>&quot;Económico&quot;,&quot;Compacto&quot;,&quot;SUV&quot;,&quot;Premium&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_99470968-E273-4A93-AEF9-86FFD2D68464" name="tOficina" isCollection="false">
+    <typeRef>string</typeRef>
+    <allowedValues id="_D4B59752-EB13-4F16-82FD-3C4B70031877">
+      <text>&quot;Aeropuerto de Málaga&quot;,&quot;Aeropuerto de Sevilla&quot;,&quot;Aeropuerto de Jerez&quot;,&quot;Málaga Centro&quot;,&quot;Sevilla Santa Justa&quot;,&quot;Cádiz Centro&quot;,&quot;Córdoba Centro&quot;,&quot;Granada Centro&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="_B127293C-5045-465E-A840-4F921245B0B6" name="tTemporada" isCollection="false">
+    <typeRef>string</typeRef>
+    <allowedValues id="_E0C0ECF4-4BDC-4D01-8943-85038E672DAA">
+      <text>&quot;Alta&quot;,&quot;Media&quot;,&quot;Baja&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="_789F5364-CA2E-4CE0-BBFE-C068E3DDD904" name="tMotivo" isCollection="false">
+    <typeRef>string</typeRef>
+    <allowedValues id="_0B440076-78FE-4CFE-B94A-5F96DE394F2B">
+      <text>&quot;Ninguno&quot;,&quot;Edad insuficiente&quot;,&quot;Duración no válida&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="_F5FD5F3B-C1B9-483B-BD77-1C6E15AC5BBB" name="tEstado" isCollection="false">
+    <typeRef>string</typeRef>
+    <allowedValues id="_666B9B9E-599D-4724-BC38-CB5955421109">
+      <text>&quot;Aceptada&quot;,&quot;Rechazada&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="_00BD5867-C606-4797-AD92-CA505B2ED001" name="tResultadoReserva" isCollection="false">
+    <itemComponent id="_9C11DBAB-EE08-4921-BC31-4A4AC505ABCA" name="estado" isCollection="false">
+      <typeRef>tEstado</typeRef>
+    </itemComponent>
+    <itemComponent id="_769C31C3-0941-4F91-9B16-1562EBFDC1FC" name="motivo" isCollection="false">
+      <typeRef>tMotivo</typeRef>
+    </itemComponent>
+    <itemComponent id="_19955CFA-ED51-4AFA-8329-0A09F1DA9684" name="precio_total" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <decision id="_A05312B0-D4B5-4ACA-96B7-10303DFCCA32" name="Dias_alquiler">
+    <question>¿Cuántos días dura el alquiler?</question>
+    <allowedAnswers>Número de días (1 si se devuelve el mismo día)</allowedAnswers>
+    <variable id="_D6C27C8A-FC27-40C4-B034-6FFD41DD3DF6" name="Dias_alquiler" typeRef="number" />
+    <informationRequirement id="_1EC54ACA-5CAE-4A7C-8056-2E2836F4E834">
+      <requiredInput href="#_DB09610F-3432-4C09-A68F-08CA05DEEAD9" />
+    </informationRequirement>
+    <informationRequirement id="_CD7A95EA-EC52-48E3-BE8E-797B7982C452">
+      <requiredInput href="#_736B0F29-E312-4BCF-94B1-2275589C5CBB" />
+    </informationRequirement>
+    <literalExpression id="_1E03B46A-50BE-4757-A82B-FCACB7242F87" typeRef="number">
+      <text>if Fecha_devolucion = Fecha_recogida then 1 else (Fecha_devolucion - Fecha_recogida).days</text>
+    </literalExpression>
+  </decision>
+  <decision id="_505C86F0-9A92-4BDA-81CD-AC5BD9494E9D" name="Temporada">
+    <question>¿En qué temporada cae la recogida?</question>
+    <allowedAnswers>Alta, Media o Baja</allowedAnswers>
+    <variable id="_1082C42B-6710-46BA-B5F3-1038141E101A" name="Temporada" typeRef="tTemporada" />
+    <informationRequirement id="_012DB5F0-C8A2-4B2D-B8C5-0AAC69585427">
+      <requiredInput href="#_736B0F29-E312-4BCF-94B1-2275589C5CBB" />
+    </informationRequirement>
+    <decisionTable id="_D45D3585-4054-4FD6-B1F1-99E8632D2008" hitPolicy="UNIQUE" typeRef="tTemporada">
+      <input id="_CEF07743-36F1-4A65-A43F-159399A14950" label="Fecha_recogida.month">
+        <inputExpression id="_D6B703AF-CD92-416F-B603-4479EBEC9B9C" typeRef="number">
+          <text>Fecha_recogida.month</text>
+        </inputExpression>
+      </input>
+      <output id="_C650071B-3A8C-4E17-9E68-0698013D4F14" />
+      <annotation name="Anotación" />
+      <rule id="_8548D2E3-AA7F-4A80-9374-D6D99BDC1131">
+        <inputEntry id="_D868C9BA-F151-4C31-A1C8-391B9B839442">
+          <text>7, 8</text>
+        </inputEntry>
+        <outputEntry id="_3471E3E1-AFEF-445B-B615-DF8A26F1C991">
+          <text>&quot;Alta&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Julio y agosto</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_42B3837A-DC28-43BF-8311-9D39FF8C4EC5">
+        <inputEntry id="_F73538B0-B44C-4903-93A2-0E6CC4E10836">
+          <text>4, 5, 6, 9, 10</text>
+        </inputEntry>
+        <outputEntry id="_FDC39CAF-2892-4594-AAEF-3EB9F3740152">
+          <text>&quot;Media&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Abril, mayo, junio, septiembre y octubre</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_15D773D4-66DA-4CB8-9B3D-249040504FEA">
+        <inputEntry id="_6489C651-3C50-4F70-BF4B-04A796383F9C">
+          <text>1, 2, 3, 11, 12</text>
+        </inputEntry>
+        <outputEntry id="_CE708EC2-3C21-41A0-AB10-5188899437BD">
+          <text>&quot;Baja&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Resto de meses</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="_62CBED4F-41A1-4095-AF95-B4E4416BBF4B" name="Edad_valida">
+    <question>¿Tiene el conductor la edad mínima de la categoría?</question>
+    <allowedAnswers>true o false</allowedAnswers>
+    <variable id="_F650CE94-7063-4352-97CE-2471377067BE" name="Edad_valida" typeRef="boolean" />
+    <informationRequirement id="_CAC09FC2-38E8-4794-B4AF-1D038F02D10E">
+      <requiredInput href="#_DBF77C54-0A9F-4B22-BEFC-F6F744ECDA4D" />
+    </informationRequirement>
+    <informationRequirement id="_EB1520FE-5F3C-45D1-A4B2-C25F084F5E10">
+      <requiredInput href="#_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" />
+    </informationRequirement>
+    <authorityRequirement id="_4EFE9D69-C56C-4BCA-8B26-67E7329A8E11">
+      <requiredAuthority href="#_231C3D8E-6A0D-4E87-83DF-D8E28A4003E9" />
+    </authorityRequirement>
+    <decisionTable id="_B1F6ACDD-367B-49D0-9705-53EF182B09CA" hitPolicy="UNIQUE" typeRef="boolean">
+      <input id="_AD6C993E-D8D8-4D2E-A1BB-2E9DA725AA96" label="Categoria">
+        <inputExpression id="_A7B13FD2-881B-4504-BACE-EEABF52CA062" typeRef="tCategoria">
+          <text>Categoria</text>
+        </inputExpression>
+      </input>
+      <input id="_7AB35951-39D5-4DB0-AD97-A7FEAAB284D9" label="Edad">
+        <inputExpression id="_91EC8BB4-537F-49CB-A442-4A0B9CEE56E8" typeRef="number">
+          <text>Edad</text>
+        </inputExpression>
+      </input>
+      <output id="_E7CBEBFD-2A4D-4F6E-91BB-9585A3EDDC3F" />
+      <annotation name="Anotación" />
+      <rule id="_C144B86D-BCAF-43C6-8E28-9712692CC8DC">
+        <inputEntry id="_AD064203-3DFE-4733-96ED-1CB967B31707">
+          <text>&quot;Económico&quot;,&quot;Compacto&quot;</text>
+        </inputEntry>
+        <inputEntry id="_69BFACD9-5D8B-47F3-AAD8-409F5D833B1C">
+          <text>&gt;= 21</text>
+        </inputEntry>
+        <outputEntry id="_F0EC4868-ABFD-49AE-B72A-DEF3F9E029E4">
+          <text>true</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Edad mínima 21 años</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_706D1DA7-625E-4799-A15C-9908ED381440">
+        <inputEntry id="_FC6589EA-598D-44E1-A2E6-C164A367AF46">
+          <text>&quot;Económico&quot;,&quot;Compacto&quot;</text>
+        </inputEntry>
+        <inputEntry id="_C673A333-0ADD-4006-AB7A-06B1D7EA5606">
+          <text>&lt; 21</text>
+        </inputEntry>
+        <outputEntry id="_4823E659-5CE2-46E6-AEF0-C39459B3A108">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_BFBE6D6C-9471-4AEB-99D7-5F9BAD6C58CC">
+        <inputEntry id="_1B43B3E0-9C3A-4F3B-BEA8-D34CF746DE05">
+          <text>&quot;SUV&quot;</text>
+        </inputEntry>
+        <inputEntry id="_23F2427D-73D4-4295-8065-3F193CD63428">
+          <text>&gt;= 23</text>
+        </inputEntry>
+        <outputEntry id="_ADA58BD0-08AD-419E-BB69-81DB43EB838D">
+          <text>true</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Edad mínima 23 años</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_9F50CB16-2795-4EE4-A71C-8118511F5DD8">
+        <inputEntry id="_794EB6EF-299F-4913-8844-8E0A79D90BE8">
+          <text>&quot;SUV&quot;</text>
+        </inputEntry>
+        <inputEntry id="_0A3B0AA0-F2E3-481B-89F8-8493B0A3DB2A">
+          <text>&lt; 23</text>
+        </inputEntry>
+        <outputEntry id="_B6A0EC4A-8307-42A2-8904-7561802CDBF7">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_1D595AD7-353D-49DD-A591-3E8BBF4091D5">
+        <inputEntry id="_3A808322-8501-4792-93ED-3A799C84F382">
+          <text>&quot;Premium&quot;</text>
+        </inputEntry>
+        <inputEntry id="_B334F572-469A-4B5B-B226-74F9639A682C">
+          <text>&gt;= 25</text>
+        </inputEntry>
+        <outputEntry id="_3C5E9817-6077-48FB-91BF-51D42520178C">
+          <text>true</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Edad mínima 25 años</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_471024F9-5935-46BE-B2B0-3344D4B717E3">
+        <inputEntry id="_5C1ED596-9800-4A0C-93AA-9E77D1DE394C">
+          <text>&quot;Premium&quot;</text>
+        </inputEntry>
+        <inputEntry id="_3BC701DF-CC09-4F77-86DE-256BE99C99F1">
+          <text>&lt; 25</text>
+        </inputEntry>
+        <outputEntry id="_DE958EC2-7188-453D-96C9-2A7AB54F82B5">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="_D90B2D3D-094B-44BA-910F-8A2790F32680" name="Recargos">
+    <question>¿Cuánto suman los recargos?</question>
+    <allowedAnswers>Importe en euros</allowedAnswers>
+    <variable id="_F52D4A52-63FC-420C-A96A-75E894976DED" name="Recargos" typeRef="number" />
+    <informationRequirement id="_065A7D44-207A-425A-99B9-8249F35FFCEA">
+      <requiredInput href="#_DBF77C54-0A9F-4B22-BEFC-F6F744ECDA4D" />
+    </informationRequirement>
+    <informationRequirement id="_B2146965-3446-4343-ADBB-4CDA37228D70">
+      <requiredInput href="#_25375238-E255-48D7-A186-20BA5B8CACB9" />
+    </informationRequirement>
+    <informationRequirement id="_8AFA0C4E-8608-4E4C-ADB2-D902620229D9">
+      <requiredDecision href="#_A05312B0-D4B5-4ACA-96B7-10303DFCCA32" />
+    </informationRequirement>
+    <decisionTable id="_6F55E52D-AA74-4B4C-86B2-E8740B4E6F4E" hitPolicy="COLLECT" aggregation="SUM" typeRef="number">
+      <input id="_88E80203-CF3F-41D5-8FF2-CF8E82C39C38" label="Oficina">
+        <inputExpression id="_C27739AE-0455-4B7B-A2BE-B18C9DB37997" typeRef="tOficina">
+          <text>Oficina</text>
+        </inputExpression>
+      </input>
+      <input id="_BD71DF79-2D0F-44A7-9CCB-E92E8F3452EF" label="Edad">
+        <inputExpression id="_51DAC4B2-6664-434D-9FBC-B63B5E87C73D" typeRef="number">
+          <text>Edad</text>
+        </inputExpression>
+      </input>
+      <output id="_6E5EA1B3-EE45-4061-9663-52DC09A2D0C3" />
+      <annotation name="Anotación" />
+      <rule id="_12B042C0-5A3C-4326-BD7A-82A4B0F97DAD">
+        <inputEntry id="_7C49AAE2-0A10-4E26-BAD2-115D9168C336">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_64694F57-7793-446D-8769-8103827D6B87">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_1F41DFD6-E1EB-4559-AA10-87C379C4BE2B">
+          <text>0</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Regla base: sin ella, sin recargos la suma sería null</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_922A7122-92CD-4013-90CC-5B3F664FEBC7">
+        <inputEntry id="_37AF7914-1F8B-4EA5-BDB0-C14A946AEB96">
+          <text>&quot;Aeropuerto de Málaga&quot;,&quot;Aeropuerto de Sevilla&quot;,&quot;Aeropuerto de Jerez&quot;</text>
+        </inputEntry>
+        <inputEntry id="_AD7EAEEF-2A99-44DA-97E1-545706D33624">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_3F3686E6-1F31-43BA-8D07-DB4FA7CCF8DC">
+          <text>30</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Recogida en aeropuerto: 30 € por alquiler</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_4CE6858A-9EAC-4BBE-BD3D-73A88E2799F6">
+        <inputEntry id="_E91D1FB6-AC44-447E-A17D-C42E2EE72413">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_4BDF2933-18FE-42F0-BD43-BF1A060551F6">
+          <text>&lt; 25</text>
+        </inputEntry>
+        <outputEntry id="_DE8A3791-94F0-42DA-B16D-939D3A604F69">
+          <text>10 * Dias_alquiler</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Conductor menor de 25 años: 10 € por día</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="_F23DCCC1-D6F7-48EB-8A07-CBC37CB3BBF0" name="Tarifa_diaria">
+    <question>¿Cuál es la tarifa diaria?</question>
+    <allowedAnswers>Euros por día</allowedAnswers>
+    <variable id="_1EA79747-E7F4-40EC-8FD9-8874E1DFECB2" name="Tarifa_diaria" typeRef="number" />
+    <informationRequirement id="_0A554FEC-5FAE-4093-836F-8BFFE5C4264C">
+      <requiredInput href="#_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" />
+    </informationRequirement>
+    <informationRequirement id="_E5BB5538-B626-42D7-AFD2-94095CE89F3D">
+      <requiredDecision href="#_505C86F0-9A92-4BDA-81CD-AC5BD9494E9D" />
+    </informationRequirement>
+    <knowledgeRequirement id="_FECC88C2-6547-4DAA-99EF-3B201878EF2B">
+      <requiredKnowledge href="#_B6C5B84C-1670-48DC-89F7-F3D45BA58747" />
+    </knowledgeRequirement>
+    <invocation id="_4C51F6B4-955B-4A97-99EC-9489FAC350B1" typeRef="number" label="Tarifa_diaria">
+      <literalExpression id="_521A6B45-6E19-427C-9D6F-777B5F183C76">
+        <text>Tabla_tarifas</text>
+      </literalExpression>
+      <binding>
+        <parameter id="_6E2FFF9A-7F20-43F5-A3F5-8ED6FEF76747" name="categoria" typeRef="string" />
+        <literalExpression id="_83C040BE-3AD1-4DC4-A89B-3581BAAABD91" typeRef="tCategoria">
+          <text>Categoria</text>
+        </literalExpression>
+      </binding>
+      <binding>
+        <parameter id="_C7C55C58-4AB8-48F9-B219-D144F624DAEC" name="temporada" typeRef="string" />
+        <literalExpression id="_769BA27C-5FF2-47AE-9D4B-22A1CC5EF40D" typeRef="tTemporada">
+          <text>Temporada</text>
+        </literalExpression>
+      </binding>
+    </invocation>
+  </decision>
+  <decision id="_A79E4093-6466-4791-96D9-4537CE0A68A8" name="Resultado_reserva">
+    <question>¿Se acepta la reserva, por qué y a qué precio?</question>
+    <allowedAnswers>Estado, motivo y precio total</allowedAnswers>
+    <variable id="_0EF0FFBA-146F-4400-962E-4311BFE9EAC6" name="Resultado_reserva" typeRef="tResultadoReserva" />
+    <informationRequirement id="_3C9BE817-01ED-49C4-8CC0-93A5C6403FD7">
+      <requiredDecision href="#_62CBED4F-41A1-4095-AF95-B4E4416BBF4B" />
+    </informationRequirement>
+    <informationRequirement id="_02DF9B5C-B8E3-4D4F-8479-754E380FBE31">
+      <requiredDecision href="#_D90B2D3D-094B-44BA-910F-8A2790F32680" />
+    </informationRequirement>
+    <informationRequirement id="_80FA1B8A-AFCA-4F18-A856-1BAF5CE314E8">
+      <requiredDecision href="#_A05312B0-D4B5-4ACA-96B7-10303DFCCA32" />
+    </informationRequirement>
+    <informationRequirement id="_F1EC9125-8D7C-48CC-B2F4-475FC8DB5F81">
+      <requiredDecision href="#_F23DCCC1-D6F7-48EB-8A07-CBC37CB3BBF0" />
+    </informationRequirement>
+    <context typeRef="tResultadoReserva" id="_048CD866-8DC3-46DB-BEEF-FFEE31254DB3">
+      <contextEntry id="_06E0DD55-DE50-49D5-985E-9081F065560D">
+        <variable id="_430628C9-B95B-4AF1-A98F-FE2C6C3FB624" name="motivo" typeRef="tMotivo" />
+        <decisionTable id="_356F884C-F185-48CE-BEBE-C567A8BD93BA" hitPolicy="PRIORITY" outputLabel="motivo" typeRef="tMotivo">
+          <input id="_F80C1F74-C6A9-4197-9BB6-5D05C21842F7" label="Edad_valida">
+            <inputExpression id="_1876B3A6-E4BE-456B-B654-B4317593A8B3" typeRef="boolean">
+              <text>Edad_valida</text>
+            </inputExpression>
+          </input>
+          <input id="_9F1CC57E-B104-4F4F-A4DB-8C8E2FBA6893" label="Dias_alquiler">
+            <inputExpression id="_7EE27046-CA4C-4127-A5AE-5E6AE4A7ABB3" typeRef="number">
+              <text>Dias_alquiler</text>
+            </inputExpression>
+          </input>
+          <output id="_6594321C-278E-4143-AB0D-DF00C1B18C2E">
+            <outputValues id="_D8A7D758-640E-4CC3-A9C2-E4072816C2DD">
+              <text>&quot;Edad insuficiente&quot;,&quot;Duración no válida&quot;,&quot;Ninguno&quot;</text>
+            </outputValues>
+          </output>
+          <annotation name="Anotación" />
+          <rule id="_8773BD95-64AF-4363-89C2-568F2F387749">
+            <inputEntry id="_C95B332C-4821-41FE-A215-33126C87516C">
+              <text>false</text>
+            </inputEntry>
+            <inputEntry id="_3E45C6BD-42D8-400A-9AB3-6DAEBA977B19">
+              <text>-</text>
+            </inputEntry>
+            <outputEntry id="_D5180593-F9EA-4442-9922-BA85258DEF27">
+              <text>&quot;Edad insuficiente&quot;</text>
+            </outputEntry>
+            <annotationEntry>
+              <text>No tiene la edad mínima</text>
+            </annotationEntry>
+          </rule>
+          <rule id="_E022E9DF-579C-42E5-AA0E-9FE8DA3DA53C">
+            <inputEntry id="_EA841037-C19A-4781-894A-08C525EE14E3">
+              <text>-</text>
+            </inputEntry>
+            <inputEntry id="_86D9D64F-AAF0-4805-953C-A1EC0BFFE05E">
+              <text>&lt; 0, &gt; 30</text>
+            </inputEntry>
+            <outputEntry id="_F991766E-4C6C-458C-A1DC-1F258243397F">
+              <text>&quot;Duración no válida&quot;</text>
+            </outputEntry>
+            <annotationEntry>
+              <text>Devolución anterior o más de 30 días</text>
+            </annotationEntry>
+          </rule>
+          <rule id="_DD8A48BA-9371-4FFD-9E56-959095282FD0">
+            <inputEntry id="_9612CBBE-FCC4-4609-A4E3-333812C82BB7">
+              <text>true</text>
+            </inputEntry>
+            <inputEntry id="_F63491CF-AC68-4562-8FA3-91412DADA021">
+              <text>[0..30]</text>
+            </inputEntry>
+            <outputEntry id="_ADD31CC3-FF06-473A-9309-2EDCEDBC3F88">
+              <text>&quot;Ninguno&quot;</text>
+            </outputEntry>
+            <annotationEntry>
+              <text>Edad mínima y duración de 0 a 30 días</text>
+            </annotationEntry>
+          </rule>
+        </decisionTable>
+      </contextEntry>
+      <contextEntry id="_13335182-5AB2-4726-8F47-737B3265CCE4">
+        <variable id="_5CCCF9D8-3D66-401E-9D91-8B679F00880E" name="estado" typeRef="tEstado" />
+        <literalExpression typeRef="tEstado" id="_8D06B6D9-E6FE-447A-B289-7A3F91FE0F72">
+          <text>if motivo = &quot;Ninguno&quot; then &quot;Aceptada&quot; else &quot;Rechazada&quot;</text>
+        </literalExpression>
+      </contextEntry>
+      <contextEntry id="_0F165438-7D84-47AE-AC9E-23CB54354AEE">
+        <variable id="_A02A4118-5EA7-49CB-89CC-C9B70753757B" name="precio_total" typeRef="number" />
+        <literalExpression typeRef="number" id="_DEB102AA-2B1F-4AD0-A2DC-1CDA73CFAF81">
+          <text>if estado = &quot;Aceptada&quot; then Tarifa_diaria * Dias_alquiler + Recargos else 0</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Fianza" id="_A5DA81FA-899D-4ED4-9AC3-53FF845B5EF8">
+    <variable name="Fianza" id="_30806243-FDC2-4D74-A2F2-884DC8540E9A" />
+    <informationRequirement id="_F2D3AE5A-6C4B-4A04-B447-9D011D633D28">
+      <requiredInput href="#_FA6A5336-BDE8-42A8-B966-74CEEE827532" />
+    </informationRequirement>
+    <informationRequirement id="_E715ECC3-EDC7-41D1-963C-43683320DF01">
+      <requiredInput href="#_22B8A470-3F77-43FA-9E1D-6B3CD0CC19C4" />
+    </informationRequirement>
+    <informationRequirement id="_6256929B-D246-4E30-84A1-F0A0EDD54B31">
+      <requiredInput href="#_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" />
+    </informationRequirement>
+    <knowledgeRequirement id="_233DD60A-11AF-4BDB-9E4A-0BD562E05A6C">
+      <requiredKnowledge href="#_6FF594C2-7608-4DA3-BBD9-FDFEBF5062DB" />
+    </knowledgeRequirement>
+    <decisionTable id="_FC74115E-B74D-413D-BE66-A3D7001619DC" hitPolicy="UNIQUE" aletyx:preserve="true" label="Fianza">
+      <input id="_586489A4-825F-4EE3-8103-43A167E677E3">
+        <inputExpression id="_0CEECBE1-1706-4065-9F17-B9D9D95A402B" typeRef="tFidelizacion">
+          <text>Nivel_fidelizacion</text>
+        </inputExpression>
+      </input>
+      <input id="_2BA00E98-88DB-453A-8079-F43F2E948169">
+        <inputExpression id="_A9252A4C-5703-4484-849A-FDC7E925B0C0" typeRef="tCategoria">
+          <text>Categoria</text>
+        </inputExpression>
+      </input>
+      <output id="_8E8A41DF-0401-4F4E-934A-945C444711E4" name="Fianza" />
+      <annotation name="Annotations" />
+      <rule id="_D5E42B64-8D96-49A9-B057-71A6DA2C26BE">
+        <inputEntry id="_E0EF4DE4-0AA6-4799-82E6-5FFF70D4E148">
+          <text>&quot;Oro&quot;</text>
+        </inputEntry>
+        <inputEntry id="_F744F4C5-E25A-4F61-B755-0B65F74737C2">
+          <text>not(&quot;Premium&quot;)</text>
+        </inputEntry>
+        <outputEntry id="_BBA15D99-7937-4351-99CF-FFF5C753006C">
+          <text>Tabla_fianza(Categoria, Cobertura_contratada)*0.5</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Los Clientes Oro tienen la fianza reducida a la mitad, excepto en la categoria Premium</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_0F08C345-9C59-49A6-8E3D-86F6D9FC148E">
+        <inputEntry id="_5DD23C77-3114-4474-A3BB-4F2251F83141">
+          <text>&quot;Oro&quot;</text>
+        </inputEntry>
+        <inputEntry id="_541F4384-50D0-45E1-91B4-60C01B41598B">
+          <text>&quot;Premium&quot;</text>
+        </inputEntry>
+        <outputEntry id="_5CB956B9-A862-41C4-B9D0-678283ABFBC6">
+          <text>Tabla_fianza(Categoria, Cobertura_contratada)</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_17CA560E-08BE-4641-B3AD-62921C160044">
+        <inputEntry id="_88EBEACD-60A8-4D36-8FC0-BF1E0AB4F0FD">
+          <text>&quot;Plata&quot;, &quot;Ninguno&quot;</text>
+        </inputEntry>
+        <inputEntry id="_811AD943-5932-4493-9D88-DD3732C3A6F1">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_84826D47-8351-49A0-B9B7-5250E4747C14">
+          <text>Tabla_fianza(Categoria, Cobertura_contratada)</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Devolucion" id="_5B569944-4689-4754-8D30-CA28A936AFEC">
+    <variable name="Devolucion" id="_F7272C6C-1313-44CD-8BA4-7B8D709BC2E4" typeRef="tDevolucion" />
+    <informationRequirement id="_9539B789-C087-4536-A4ED-B2197384FA76">
+      <requiredDecision href="#_AB41AADD-7100-4814-9CB8-1755408AD4EF" />
+    </informationRequirement>
+    <informationRequirement id="_393773EC-6888-465B-A8F5-31949CAEA6AC">
+      <requiredDecision href="#_A79E4093-6466-4791-96D9-4537CE0A68A8" />
+    </informationRequirement>
+    <decisionTable id="_7D017570-F7D1-46A0-8830-7186F13012CD" typeRef="tDevolucion" hitPolicy="UNIQUE" aletyx:preserve="true" label="Devolucion">
+      <input id="_578EC808-935C-4384-8F6A-22E39FC03F46">
+        <inputExpression id="_013DEFFF-A549-43B5-ADDB-54CDC15C994F" typeRef="number">
+          <text>Dias_cancelacion</text>
+        </inputExpression>
+      </input>
+      <output id="_C27C2A0F-1A75-49F9-B090-F667E88DC5B8" name="precio_penalizacion" typeRef="number" />
+      <output id="_DA6EA95E-1476-4972-9937-64CF46BCD1C0" name="precio_devolucion" typeRef="number" />
+      <annotation name="Annotations" />
+      <rule id="_0B62414E-82CD-4182-B815-1A02DA090AA2">
+        <inputEntry id="_9F0AFFD1-9E75-4BDD-BBD9-E2DAA180F602">
+          <text>&gt;=7</text>
+        </inputEntry>
+        <outputEntry id="_F77CA12D-4D88-4EB7-927C-E558311BA5C5">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_7BE3F2C0-8E67-48ED-8770-047C4EF17FC9">
+          <text>Resultado_reserva.precio_total</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>No hay penalización, se devuelve el precio pagado</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_C2788D65-6B4F-415F-802A-485688C5C527">
+        <inputEntry id="_F0B05398-BB37-4113-86D2-4EAAA6B7DF2A">
+          <text>[2..6]</text>
+        </inputEntry>
+        <outputEntry id="_A54D8D09-1D83-4D07-9C54-5E5829721649">
+          <text>Resultado_reserva.precio_total*0.2</text>
+        </outputEntry>
+        <outputEntry id="_243DA612-9385-43CC-B491-8E6FC38CBD84">
+          <text>Resultado_reserva.precio_total*0.8</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Hay una penalización del precio pagado del 20%, se devuelve el precio Pagado menos la penalización del 20%</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_D9260E06-AE97-49A2-B1BC-8879946EC5A5">
+        <inputEntry id="_040AB52B-9258-4869-92F3-C6AA1ABFEA60">
+          <text>[0..2)</text>
+        </inputEntry>
+        <outputEntry id="_6EEFF039-7069-496D-B88B-833E40CDFFC3">
+          <text>Resultado_reserva.precio_total*0.5</text>
+        </outputEntry>
+        <outputEntry id="_02FFCB4F-CBA2-44AA-AD3C-31EE8A85D8A2">
+          <text>Resultado_reserva.precio_total*0.5</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Hay una penalización del precio pagado del 50%, se devuelve el preci pagado menos la penalización del 50%</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_8282DB99-F556-4849-9AF5-E3BDE75BBC4B">
+        <inputEntry id="_BE4F2BDA-88BB-46E7-88A0-AB06C1BCCF81">
+          <text>&lt;0</text>
+        </inputEntry>
+        <outputEntry id="_8B3E441C-C34D-4778-9085-B4C80D490D68">
+          <text>Resultado_reserva.precio_total</text>
+        </outputEntry>
+        <outputEntry id="_B6DB7DA1-2B85-4182-9E3A-F6DD865415F8">
+          <text>0</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Se considera no presentado y la penalización es del 100%, no se devuelve precio pagado</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Dias_cancelacion" id="_AB41AADD-7100-4814-9CB8-1755408AD4EF">
+    <variable name="Dias_cancelacion" id="_E755B06A-FE1A-49A8-8921-EA9B484F6017" typeRef="number" />
+    <informationRequirement id="_7699CE47-9650-4C13-9B0A-E42F33F8465D">
+      <requiredInput href="#_736B0F29-E312-4BCF-94B1-2275589C5CBB" />
+    </informationRequirement>
+    <informationRequirement id="_D5E96046-9143-4203-88EA-0BE40826863C">
+      <requiredInput href="#_52BB132B-4311-4FE6-98E6-414EB25575F9" />
+    </informationRequirement>
+    <literalExpression id="_B642B210-3498-4EF3-A8E0-CA7CE1BCBBD8" typeRef="number" aletyx:preserve="true" label="Dias_cancelacion">
+      <text>(Fecha_recogida-Fecha_cancelacion).days</text>
+    </literalExpression>
+  </decision>
+  <businessKnowledgeModel id="_B6C5B84C-1670-48DC-89F7-F3D45BA58747" name="Tabla_tarifas">
+    <variable id="_2CD46888-B726-4DBE-B32B-DE4D35896BF9" name="Tabla_tarifas" typeRef="number" />
+    <encapsulatedLogic id="_6409E53A-F0C0-409B-A39D-A567EF9B0C54" kind="FEEL">
+      <formalParameter id="_A3E9D891-808F-467A-96DE-5AE4C4BA1E63" name="categoria" typeRef="tCategoria" />
+      <formalParameter id="_564BA713-D590-4390-9F07-AA069EAFCF31" name="temporada" typeRef="tTemporada" />
+      <decisionTable id="_8E05F40F-D114-4159-9319-6E21C6D57851" hitPolicy="UNIQUE" typeRef="number">
+        <input id="_97605B95-9890-4C1E-A61E-055F87FE1403" label="categoria">
+          <inputExpression id="_E44364DB-5E44-4251-8A2D-FDECB57AFC87" typeRef="tCategoria">
+            <text>categoria</text>
+          </inputExpression>
+        </input>
+        <input id="_7C844073-3875-48F1-90FF-7C835CFCF43F" label="temporada">
+          <inputExpression id="_E67BFCAF-BD89-4380-8757-DF70DD49247B" typeRef="tTemporada">
+            <text>temporada</text>
+          </inputExpression>
+        </input>
+        <output id="_52A90F10-B30F-47ED-9CBC-CF1D3D4BED7E" />
+        <annotation name="Anotación" />
+        <rule id="_8C7444C0-80B7-4916-964F-00803FDE5393">
+          <inputEntry id="_5FC2E8D7-8E01-4AA8-91CF-099DE9E36CD7">
+            <text>&quot;Económico&quot;</text>
+          </inputEntry>
+          <inputEntry id="_316EACD0-7876-4C67-A261-7E4414135011">
+            <text>&quot;Baja&quot;</text>
+          </inputEntry>
+          <outputEntry id="_8CA18D01-2449-4609-AE93-3A2FB0300D5B">
+            <text>30</text>
+          </outputEntry>
+          <annotationEntry>
+            <text>Euros por día</text>
+          </annotationEntry>
+        </rule>
+        <rule id="_641C2946-4304-4156-B795-305A699B716F">
+          <inputEntry id="_CF835F64-50D3-48D3-B23D-05995A4C5C6E">
+            <text>&quot;Económico&quot;</text>
+          </inputEntry>
+          <inputEntry id="_D1CAE722-5C91-441B-B560-F3BD6573113E">
+            <text>&quot;Media&quot;</text>
+          </inputEntry>
+          <outputEntry id="_3DF5A11C-E23F-48D4-A7F0-3C3810978CC9">
+            <text>40</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_B7DA7E0D-5144-40F5-AA6A-FBAE93BBE7F1">
+          <inputEntry id="_8AF030A4-E546-4379-96CB-19D807832DF7">
+            <text>&quot;Económico&quot;</text>
+          </inputEntry>
+          <inputEntry id="_AC9520E6-8096-4196-8B67-CC6F0ED26657">
+            <text>&quot;Alta&quot;</text>
+          </inputEntry>
+          <outputEntry id="_F67FA890-0161-4BBB-A447-A6E31B7F7AFC">
+            <text>60</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_BC77AA56-E829-4EDF-A667-541697C9F403">
+          <inputEntry id="_780343D1-28F8-4454-8D64-7E4D6BDAF310">
+            <text>&quot;Compacto&quot;</text>
+          </inputEntry>
+          <inputEntry id="_6A258612-650F-49AA-A4E0-F8E03175D23F">
+            <text>&quot;Baja&quot;</text>
+          </inputEntry>
+          <outputEntry id="_340CEBBA-226F-4A69-AF92-EE4DC3BECCE3">
+            <text>38</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_1047DB9A-5807-48E1-B332-44A1973B469C">
+          <inputEntry id="_726FEBA5-3CFC-4D1F-838C-FA58BFCB49DA">
+            <text>&quot;Compacto&quot;</text>
+          </inputEntry>
+          <inputEntry id="_AB3CD006-3963-4462-A074-C782EAFC0110">
+            <text>&quot;Media&quot;</text>
+          </inputEntry>
+          <outputEntry id="_2A047DFB-97C0-41A0-922A-9038B1624D5C">
+            <text>50</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_4A084E51-0BC3-4B4D-A9A5-B5CC05F684FD">
+          <inputEntry id="_C5D2DC5F-3428-4790-896D-6AB0A71C2532">
+            <text>&quot;Compacto&quot;</text>
+          </inputEntry>
+          <inputEntry id="_6ACF876A-55B6-4528-B217-8D0C71826A9C">
+            <text>&quot;Alta&quot;</text>
+          </inputEntry>
+          <outputEntry id="_B2157ECD-B026-491A-81D6-A78406B62CF7">
+            <text>75</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_4A68F325-692C-4209-8E36-0293A23931BC">
+          <inputEntry id="_64718BD0-B34B-4A91-A122-0F1E3688C60B">
+            <text>&quot;SUV&quot;</text>
+          </inputEntry>
+          <inputEntry id="_EBFAF22B-4911-419D-A198-D584F9192073">
+            <text>&quot;Baja&quot;</text>
+          </inputEntry>
+          <outputEntry id="_5FFD9F8B-6EED-4807-BB45-28B32D113552">
+            <text>55</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_A7C9D4CE-1F92-4FF8-BE84-C534C6CABA13">
+          <inputEntry id="_B65A75B7-95E4-446D-9099-A40FE1B9085F">
+            <text>&quot;SUV&quot;</text>
+          </inputEntry>
+          <inputEntry id="_77998EAB-05CC-45EA-B532-62F5B8F4BA95">
+            <text>&quot;Media&quot;</text>
+          </inputEntry>
+          <outputEntry id="_747259BC-CE17-47CC-A4CA-6037D82AEB52">
+            <text>70</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_2E564749-7147-4DDC-8A2B-3EB35EADB35B">
+          <inputEntry id="_339DECEC-F867-4382-A3F5-072F5A6FB6E6">
+            <text>&quot;SUV&quot;</text>
+          </inputEntry>
+          <inputEntry id="_C1C3E787-3A68-4930-843C-D5B51CAB976B">
+            <text>&quot;Alta&quot;</text>
+          </inputEntry>
+          <outputEntry id="_0296E14E-518B-4F03-8C37-B638F62AFE48">
+            <text>100</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_239C3E35-8DFC-4974-B36A-5C4C71C4C561">
+          <inputEntry id="_1D51CCD4-BEF3-4410-B8B8-B3216414FB72">
+            <text>&quot;Premium&quot;</text>
+          </inputEntry>
+          <inputEntry id="_EA3AF3B2-6CC8-4B29-9D0B-F9F1C1E07541">
+            <text>&quot;Baja&quot;</text>
+          </inputEntry>
+          <outputEntry id="_2B4568BA-F6A0-44E2-BA3F-5888606B2A78">
+            <text>90</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_49DD1F6A-7CDA-4071-AFDC-4A2F7D731CEF">
+          <inputEntry id="_9EE5A50E-3D79-4DE9-A982-AEA3F39391AE">
+            <text>&quot;Premium&quot;</text>
+          </inputEntry>
+          <inputEntry id="_95A4219A-0749-4430-A814-2F7DF9D7BD3F">
+            <text>&quot;Media&quot;</text>
+          </inputEntry>
+          <outputEntry id="_B0F86432-7694-4A3D-92C5-E5F34DC429DC">
+            <text>115</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_E1B19B7A-3D3E-4AEB-B0CA-88298C83156C">
+          <inputEntry id="_77C030FB-C644-4258-987F-3316CAF3C88E">
+            <text>&quot;Premium&quot;</text>
+          </inputEntry>
+          <inputEntry id="_CC09DF1E-9E8A-459E-87F0-D3E63A50D9E3">
+            <text>&quot;Alta&quot;</text>
+          </inputEntry>
+          <outputEntry id="_1BD50F4D-C690-4922-B0B1-63EA6DB55448">
+            <text>160</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+      </decisionTable>
+    </encapsulatedLogic>
+    <authorityRequirement id="_39521A3C-757C-4DF7-B2A1-F9E3A9F72163">
+      <requiredAuthority href="#_1C1B94E3-A9A1-4FC9-B733-AA3EA77B4CFD" />
+    </authorityRequirement>
+  </businessKnowledgeModel>
+  <businessKnowledgeModel name="Tabla_fianza" id="_6FF594C2-7608-4DA3-BBD9-FDFEBF5062DB">
+    <variable name="Tabla_fianza" id="_515C048E-A8DE-40B4-A9E9-93E72B21B5C5" typeRef="number" />
+    <encapsulatedLogic label="Tabla_fianza" typeRef="number" id="_E2C8354B-EA1B-4EE1-85A0-32BEB6F75944" kind="FEEL">
+      <formalParameter id="_A3886D31-E206-478C-B880-794D7F02D1D1" name="Categoria" typeRef="tCategoria" />
+      <formalParameter id="_08AF0C0B-2A30-4211-8038-E19941E0639F" name="Cobertura" typeRef="tCobertura" />
+      <decisionTable id="_7C41CEFB-26B0-4A69-9D8A-A40737760451" typeRef="number" hitPolicy="UNIQUE" aletyx:preserve="true" label="Expression Name">
+        <input id="_48D1168C-7EFF-4DC8-B212-53A500F7EFA9">
+          <inputExpression id="_D4145CC7-BFD4-4249-965F-B828107A4570" typeRef="tCategoria">
+            <text>Categoria</text>
+          </inputExpression>
+        </input>
+        <input id="_FFE05384-073E-46D3-BF13-B2EF63663242">
+          <inputExpression id="_5AD1A65B-BD69-4ACD-AECE-90496EFE429D" typeRef="tCobertura">
+            <text>Cobertura</text>
+          </inputExpression>
+        </input>
+        <output id="_8698044A-E660-4C8B-B3E0-FB9FA53F06DD" typeRef="number" name="Expression Name" />
+        <annotation name="Annotations" />
+        <rule id="_44502677-AC90-4ACD-9348-D989AD8BE1AC">
+          <inputEntry id="_544013B6-4153-47AA-8B07-B10BA60CE993">
+            <text>&quot;Económico&quot;</text>
+          </inputEntry>
+          <inputEntry id="_453E6171-C2E6-433F-A9EF-5D1395E0F40E">
+            <text>&quot;Basica&quot;</text>
+          </inputEntry>
+          <outputEntry id="_EA0754AA-13D8-48E8-993B-C3699B86948B">
+            <text>900</text>
+          </outputEntry>
+          <annotationEntry>
+            <text>// Your annotations here</text>
+          </annotationEntry>
+        </rule>
+        <rule id="_7DB917D8-03AE-4B74-8C4D-3CB2BB049B60">
+          <inputEntry id="_8797ACE6-5E30-4049-9079-550B8806ECAC">
+            <text>&quot;Compacto&quot;</text>
+          </inputEntry>
+          <inputEntry id="_987C0EC1-9F76-47DD-8AA6-DA10FF7F1A50">
+            <text>&quot;Basica&quot;</text>
+          </inputEntry>
+          <outputEntry id="_54F47033-1DD2-4788-B724-E15DF6CB1185">
+            <text>1000</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_9A146BBE-DA0E-4D44-8DA7-AC75D238E08F">
+          <inputEntry id="_511C133B-462E-47E2-AF4A-6D928CEE409F">
+            <text>&quot;SUV&quot;</text>
+          </inputEntry>
+          <inputEntry id="_AB62BEBE-1EF0-4BE4-9AE0-630949EA2AED">
+            <text>&quot;Basica&quot;</text>
+          </inputEntry>
+          <outputEntry id="_A4349A6F-7FF6-4016-8328-2E9E3D046189">
+            <text>1400</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_757FA635-B7E4-4A50-994E-6A493CBAE3C6">
+          <inputEntry id="_F37D9823-5261-4EC4-99EF-846DCF4C695A">
+            <text>&quot;Premium&quot;</text>
+          </inputEntry>
+          <inputEntry id="_FE06C254-D8BA-4596-8308-F566F3FF71A1">
+            <text>&quot;Basica&quot;</text>
+          </inputEntry>
+          <outputEntry id="_0326655B-743D-4B94-8303-68841E44C003">
+            <text>2000</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_42EAB341-32A0-47CB-B51E-0CEDF6DF1AB8">
+          <inputEntry id="_5DAFFA47-5A02-4E51-A7E0-5FBA9C0E79B4">
+            <text>&quot;Económico&quot;</text>
+          </inputEntry>
+          <inputEntry id="_DDA82EA6-E3BD-400E-A7F1-A7C4F64D0C0F">
+            <text>&quot;Total&quot;</text>
+          </inputEntry>
+          <outputEntry id="_14D3E939-CB5D-4CE0-9B7A-57B82619AEE9">
+            <text>150</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_339494E1-9DD3-4425-8E3C-377C78821877">
+          <inputEntry id="_2628A675-A92D-49E1-8E14-C04EFAF0392C">
+            <text>&quot;Compacto&quot;</text>
+          </inputEntry>
+          <inputEntry id="_57D4BF5A-F1B7-45E1-9752-AC7A937F848B">
+            <text>&quot;Total&quot;</text>
+          </inputEntry>
+          <outputEntry id="_F07665FD-79A8-4583-A77B-0677F24D7A87">
+            <text>150</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_DBE55155-5D81-4BE2-9A0D-E20A67EF20FD">
+          <inputEntry id="_85E4E43B-DC65-437E-B7D8-7653D4C916E6">
+            <text>&quot;SUV&quot;</text>
+          </inputEntry>
+          <inputEntry id="_6AA96C1A-8845-4B61-8456-8FD265342837">
+            <text>&quot;Total&quot;</text>
+          </inputEntry>
+          <outputEntry id="_44F96F47-DA35-4599-814E-B31781C30EED">
+            <text>200</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+        <rule id="_2CFDFBE5-5B41-4B71-96F3-7586C4782344">
+          <inputEntry id="_539E9656-33C4-4A86-895A-D72E3D6E03D9">
+            <text>&quot;Premium&quot;</text>
+          </inputEntry>
+          <inputEntry id="_99EFB8C9-8D2A-4A6D-9A0C-D926F36586A4">
+            <text>&quot;Total&quot;</text>
+          </inputEntry>
+          <outputEntry id="_434C565F-3F58-484F-A4E4-484053D8ECEE">
+            <text>300</text>
+          </outputEntry>
+          <annotationEntry>
+            <text></text>
+          </annotationEntry>
+        </rule>
+      </decisionTable>
+    </encapsulatedLogic>
+  </businessKnowledgeModel>
+  <inputData id="_DBF77C54-0A9F-4B22-BEFC-F6F744ECDA4D" name="Edad">
+    <variable id="_9D64D860-4C92-432C-B5C4-B0686B8ECBC1" name="Edad" typeRef="number" />
+  </inputData>
+  <inputData id="_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" name="Categoria">
+    <variable id="_4B17C28E-886F-463F-84BE-80C31D41F542" name="Categoria" typeRef="tCategoria" />
+  </inputData>
+  <inputData id="_25375238-E255-48D7-A186-20BA5B8CACB9" name="Oficina">
+    <variable id="_6CA985C3-B3C1-4F0D-81DC-A76749789FEC" name="Oficina" typeRef="tOficina" />
+  </inputData>
+  <inputData id="_DB09610F-3432-4C09-A68F-08CA05DEEAD9" name="Fecha_devolucion">
+    <variable id="_B8CDBE50-59EF-4762-92F1-83A3AEBFC6A7" name="Fecha_devolucion" typeRef="date" />
+  </inputData>
+  <inputData id="_736B0F29-E312-4BCF-94B1-2275589C5CBB" name="Fecha_recogida">
+    <variable id="_B665F788-02D9-4194-A52D-ABC8AAC4D8AB" name="Fecha_recogida" typeRef="date" />
+  </inputData>
+  <inputData name="Cobertura_contratada" id="_22B8A470-3F77-43FA-9E1D-6B3CD0CC19C4">
+    <variable name="Cobertura_contratada" id="_71ECA16E-B4E4-4705-9578-434645243260" typeRef="tCobertura" />
+  </inputData>
+  <inputData name="Nivel_fidelizacion" id="_FA6A5336-BDE8-42A8-B966-74CEEE827532">
+    <variable name="Nivel_fidelizacion" id="_4AAE2344-7010-4B8A-8A6F-CBE303E4B8A3" typeRef="tFidelizacion" />
+  </inputData>
+  <inputData name="Fecha_cancelacion" id="_52BB132B-4311-4FE6-98E6-414EB25575F9">
+    <variable name="Fecha_cancelacion" id="_BD3BCDF3-12C2-4204-9CBE-B323C64AA6B8" typeRef="date" />
+  </inputData>
+  <knowledgeSource id="_231C3D8E-6A0D-4E87-83DF-D8E28A4003E9" name="Manual de Operaciones" />
+  <knowledgeSource id="_1C1B94E3-A9A1-4FC9-B733-AA3EA77B4CFD" name="Comité de Precios" />
+  <decisionService name="Servicio para la fianza" id="_5FB4517D-852C-4639-B6C9-A15AC8E7EA10">
+    <variable name="Servicio para la fianza" id="_776CE89E-EA9C-409A-87E6-4D48BC5B5904" />
+    <outputDecision href="#_A5DA81FA-899D-4ED4-9AC3-53FF845B5EF8" />
+    <inputData href="#_FA6A5336-BDE8-42A8-B966-74CEEE827532" />
+    <inputData href="#_22B8A470-3F77-43FA-9E1D-6B3CD0CC19C4" />
+    <inputData href="#_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" />
+  </decisionService>
+  <decisionService name="Servicio para la reserva" id="_AE93FBE0-A3C1-4338-BDD8-AA8293DD3815">
+    <variable name="Servicio para la reserva" id="_FEF650FD-4159-499B-8D16-7BDADB97CC92" />
+    <outputDecision href="#_A79E4093-6466-4791-96D9-4537CE0A68A8" />
+    <encapsulatedDecision href="#_A05312B0-D4B5-4ACA-96B7-10303DFCCA32" />
+    <encapsulatedDecision href="#_505C86F0-9A92-4BDA-81CD-AC5BD9494E9D" />
+    <encapsulatedDecision href="#_62CBED4F-41A1-4095-AF95-B4E4416BBF4B" />
+    <encapsulatedDecision href="#_D90B2D3D-094B-44BA-910F-8A2790F32680" />
+    <encapsulatedDecision href="#_F23DCCC1-D6F7-48EB-8A07-CBC37CB3BBF0" />
+    <inputData href="#_DB09610F-3432-4C09-A68F-08CA05DEEAD9" />
+    <inputData href="#_736B0F29-E312-4BCF-94B1-2275589C5CBB" />
+    <inputData href="#_DBF77C54-0A9F-4B22-BEFC-F6F744ECDA4D" />
+    <inputData href="#_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" />
+    <inputData href="#_25375238-E255-48D7-A186-20BA5B8CACB9" />
+  </decisionService>
+  <decisionService name="servicio para la cancelacion" id="_D0601FD2-8709-4C32-A89F-75656A20AF58">
+    <variable name="servicio para la cancelacion" id="_B48CA8F4-621F-4470-B043-8E23FFE8D65A" />
+    <outputDecision href="#_5B569944-4689-4754-8D30-CA28A936AFEC" />
+    <encapsulatedDecision href="#_AB41AADD-7100-4814-9CB8-1755408AD4EF" />
+    <inputDecision href="#_A79E4093-6466-4791-96D9-4537CE0A68A8" />
+    <inputData href="#_736B0F29-E312-4BCF-94B1-2275589C5CBB" />
+    <inputData href="#_52BB132B-4311-4FE6-98E6-414EB25575F9" />
+  </decisionService>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_BF97AFDF-AB46-40D4-B248-9ACAC9D33E5B" name="DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_D45D3585-4054-4FD6-B1F1-99E8632D2008">
+            <kie:width>60</kie:width>
+            <kie:width>220</kie:width>
+            <kie:width>140</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_B1F6ACDD-367B-49D0-9705-53EF182B09CA">
+            <kie:width>60</kie:width>
+            <kie:width>238</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>140</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_6F55E52D-AA74-4B4C-86B2-E8740B4E6F4E">
+            <kie:width>60</kie:width>
+            <kie:width>600</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>202</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_8E05F40F-D114-4159-9319-6E21C6D57851">
+            <kie:width>60</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>140</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_356F884C-F185-48CE-BEBE-C567A8BD93BA">
+            <kie:width>60</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>157</kie:width>
+            <kie:width>220</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_048CD866-8DC3-46DB-BEEF-FFEE31254DB3">
+            <kie:width>160</kie:width>
+            <kie:width>620</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_7C41CEFB-26B0-4A69-9D8A-A40737760451">
+            <kie:width>52</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>240</kie:width>
+            <kie:width>240</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_019AD6FC-91CA-4496-AB4B-80AA9CAAC13B">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_9F3EADD2-7740-4C72-862E-0BCA63CF2CEF">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_AA436126-D8CB-44F5-A423-8659029770CA">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_4E0A13A4-2C94-4A3D-99A5-40E4B9BF8337">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_2918B66F-BC09-49C2-A97D-3EEFCD7CDB5C">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_65DEE403-6964-42B1-AE64-A87A40247861">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_7ED5A08B-DD6B-434B-8CC0-0DA4B8AB1FF4">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_825679C2-E379-4552-B741-361326A3E554">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_682D22A9-974A-4406-9E5C-1C2BFA50C6E3">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_85126FCF-5245-4005-9CC1-16D0FCE692A1">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_E46E3CE5-4DD8-4F48-912E-62633110F5B5">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_3A805A22-893D-49DA-AD0D-5703C390AB1D">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_FF9B9B5E-CC84-49FE-8A2C-49E9CF31002A">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_6E71329D-5639-4F4A-BE2D-8C564A9EBE56">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_FC74115E-B74D-413D-BE66-A3D7001619DC">
+            <kie:width>52</kie:width>
+            <kie:width>142</kie:width>
+            <kie:width>129</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_FDFDE815-9112-489C-AB23-159B0316CB6B">
+            <kie:width>52</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>123</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_B642B210-3498-4EF3-A8E0-CA7CE1BCBBD8">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_41C564C0-9007-4B09-AE91-FAECB308198C">
+            <kie:width>52</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>166</kie:width>
+            <kie:width>166</kie:width>
+            <kie:width>203</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_E33BF51B-C585-4E6F-A662-DB9066921F73">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_CBF923E6-4F13-4C3C-BD15-6CA57D146BBB">
+            <kie:width>52</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_D176E9B4-458B-465C-BA95-2DBFA76AC7DC">
+            <kie:width>52</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>203</kie:width>
+            <kie:width>123</kie:width>
+            <kie:width>129</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_7D017570-F7D1-46A0-8830-7186F13012CD">
+            <kie:width>52</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>135</kie:width>
+            <kie:width>123</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_DE5BEA46-6730-4EA5-9401-20C93DF629E6">
+            <kie:width>160</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_FD137335-C8FD-4E41-A410-449CD4DE708D" dmnElementRef="_A79E4093-6466-4791-96D9-4537CE0A68A8" isCollapsed="false">
+        <dc:Bounds x="580" y="0" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_C089DE61-0D0C-4BCE-8EB6-9A1DC0444814" dmnElementRef="_231C3D8E-6A0D-4E87-83DF-D8E28A4003E9" isCollapsed="false">
+        <dc:Bounds x="-20" y="220" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_23D10399-52CE-43CC-80E2-4BC49BAFAF68" dmnElementRef="_62CBED4F-41A1-4095-AF95-B4E4416BBF4B" isCollapsed="false">
+        <dc:Bounds x="240" y="220" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_CEC6E90F-D9B6-4A42-A941-E8EC28B000F6" dmnElementRef="_D90B2D3D-094B-44BA-910F-8A2790F32680" isCollapsed="false">
+        <dc:Bounds x="520" y="220" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_0376941D-F695-4C66-A826-208966122E7D" dmnElementRef="_F23DCCC1-D6F7-48EB-8A07-CBC37CB3BBF0" isCollapsed="false">
+        <dc:Bounds x="940" y="220" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_596AA03C-DBAA-4EB1-9C9A-FA6EB35D896B" dmnElementRef="_B6C5B84C-1670-48DC-89F7-F3D45BA58747" isCollapsed="false">
+        <dc:Bounds x="1192" y="214" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_9D44C96E-4819-4E3F-B15A-E925A1055FC3" dmnElementRef="_1C1B94E3-A9A1-4FC9-B733-AA3EA77B4CFD" isCollapsed="false">
+        <dc:Bounds x="1425" y="214" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_3C8F6B06-3DD0-4AC3-B77B-BD13250A765F" dmnElementRef="_A05312B0-D4B5-4ACA-96B7-10303DFCCA32" isCollapsed="false">
+        <dc:Bounds x="700" y="340" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A404666B-73AD-4EB8-88B5-D07B28DFB130" dmnElementRef="_505C86F0-9A92-4BDA-81CD-AC5BD9494E9D" isCollapsed="false">
+        <dc:Bounds x="980" y="480" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_283CFA67-630E-4461-ACCA-5E488D503A01" dmnElementRef="_DBF77C54-0A9F-4B22-BEFC-F6F744ECDA4D" isCollapsed="false">
+        <dc:Bounds x="78" y="733" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_CDDC98A8-120C-4F3E-BE45-8A36500482BB" dmnElementRef="_C25FB8AA-19EB-4DBC-AB7F-2A82652CAED5" isCollapsed="false">
+        <dc:Bounds x="320" y="740" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_9CD0CF6C-A517-4686-B931-4F35FCC95538" dmnElementRef="_25375238-E255-48D7-A186-20BA5B8CACB9" isCollapsed="false">
+        <dc:Bounds x="570" y="733" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_467CCE19-4AA9-473F-B572-34EA331F352D" dmnElementRef="_DB09610F-3432-4C09-A68F-08CA05DEEAD9" isCollapsed="false">
+        <dc:Bounds x="855" y="733" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_58B2160F-C016-490C-9E04-FE46C511B0F0" dmnElementRef="_736B0F29-E312-4BCF-94B1-2275589C5CBB" isCollapsed="false">
+        <dc:Bounds x="1089" y="733" width="193" height="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_C5653414-BFDD-4CAB-BB2E-2410DAFFD8C3" dmnElementRef="_22B8A470-3F77-43FA-9E1D-6B3CD0CC19C4" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-160" y="740" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_B6F52F7E-2FD2-4253-BFB4-3384FFF9FEB0" dmnElementRef="_FA6A5336-BDE8-42A8-B966-74CEEE827532" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-560" y="720" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A2946795-7794-4218-9A7C-F3FE6B0EBAC0" dmnElementRef="_52BB132B-4311-4FE6-98E6-414EB25575F9" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1600" y="740" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_623B356E-ABC6-4C09-8F46-617CF0F44312" dmnElementRef="_6FF594C2-7608-4DA3-BBD9-FDFEBF5062DB" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-180" y="-140" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_F7BA55EA-6A65-440D-8916-B363155CC312" dmnElementRef="_A5DA81FA-899D-4ED4-9AC3-53FF845B5EF8" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-520" y="-140" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_94BA70FD-F876-4E9A-B103-13F82F740317" dmnElementRef="_5B569944-4689-4754-8D30-CA28A936AFEC" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="2020" y="-140" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_41C36311-3DB4-42AE-B555-6C1983201B9B" dmnElementRef="_AB41AADD-7100-4814-9CB8-1755408AD4EF" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="2020" y="20" width="200" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_57007903-1E0C-4952-904A-5565BF69FB18" dmnElementRef="_5FB4517D-852C-4639-B6C9-A15AC8E7EA10" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-560" y="-180" width="340" height="200" />
+        <dmndi:DMNDecisionServiceDividerLine id="_67940271-2B1E-4FB1-8F80-2ECA0DE2820C">
+          <di:waypoint x="-560" y="-42.12359619140625" />
+          <di:waypoint x="-360" y="-42.12359619140625" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A43F3111-807E-4406-B3CD-C0C375FCBEC0" dmnElementRef="_AE93FBE0-A3C1-4338-BDD8-AA8293DD3815" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="160" y="-120" width="1020" height="720" />
+        <dmndi:DMNDecisionServiceDividerLine id="_4A63D0A5-D252-4620-A8B3-22CFE7A7F638">
+          <di:waypoint x="160" y="116.42420959472656" />
+          <di:waypoint x="360" y="116.42420959472656" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_70520498-8D31-4153-AF48-77A94AD000EE" dmnElementRef="_D0601FD2-8709-4C32-A89F-75656A20AF58" isCollapsed="false">
+        <dc:Bounds x="1940" y="-200" width="300" height="340" />
+        <dmndi:DMNDecisionServiceDividerLine id="_7915AA91-961A-413C-9DC2-03C804B0DA4D">
+          <di:waypoint x="1940" y="-72" />
+          <di:waypoint x="2180" y="-72" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_F3F44A52-00F6-48E5-8D58-D48A8C5DD8B8" dmnElementRef="_1EC54ACA-5CAE-4A7C-8056-2E2836F4E834">
+        <di:waypoint x="951.5" y="733" />
+        <di:waypoint x="796.5" y="406" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_C6381D77-6709-4691-9A25-9CB817C2C93E" dmnElementRef="_CD7A95EA-EC52-48E3-BE8E-797B7982C452">
+        <di:waypoint x="1185.5" y="733" />
+        <di:waypoint x="796.5" y="406" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_8F26672E-B504-4F41-8DF2-CB85CF6D6F7C" dmnElementRef="_012DB5F0-C8A2-4B2D-B8C5-0AAC69585427">
+        <di:waypoint x="1185.5" y="733" />
+        <di:waypoint x="1076.5" y="546" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_6D7314D4-E552-4C4B-99CC-52F2A1DAA091" dmnElementRef="_CAC09FC2-38E8-4794-B4AF-1D038F02D10E">
+        <di:waypoint x="174.5" y="733" />
+        <di:waypoint x="336.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_158DEDEA-0A96-4B40-AC00-D066BA1793CC" dmnElementRef="_EB1520FE-5F3C-45D1-A4B2-C25F084F5E10">
+        <di:waypoint x="416.5" y="740" />
+        <di:waypoint x="336.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2AA9A7E8-D630-45C8-B4D1-E99729D08390" dmnElementRef="_4EFE9D69-C56C-4BCA-8B26-67E7329A8E11">
+        <di:waypoint x="173" y="253" />
+        <di:waypoint x="240" y="253" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_E30C488E-951A-48B3-A84A-69FEC8A4CB29" dmnElementRef="_065A7D44-207A-425A-99B9-8249F35FFCEA">
+        <di:waypoint x="174.5" y="733" />
+        <di:waypoint x="616.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_F06CD480-E668-421E-B693-AB7096383866" dmnElementRef="_B2146965-3446-4343-ADBB-4CDA37228D70">
+        <di:waypoint x="666.5" y="733" />
+        <di:waypoint x="616.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_783F11AA-E218-49C4-810D-4C953D0783E8" dmnElementRef="_8AFA0C4E-8608-4E4C-ADB2-D902620229D9">
+        <di:waypoint x="796.5" y="340" />
+        <di:waypoint x="616.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_BDBA572B-518A-4ABC-9CC4-86F5FA8C2B3E" dmnElementRef="_39521A3C-757C-4DF7-B2A1-F9E3A9F72163">
+        <di:waypoint x="1425" y="247" />
+        <di:waypoint x="1385" y="247" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_161A0FB0-DA63-4E3B-9342-F8A48DF50FAD" dmnElementRef="_0A554FEC-5FAE-4093-836F-8BFFE5C4264C">
+        <di:waypoint x="416.5" y="740" />
+        <di:waypoint x="1036.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_5CB90F2E-FF82-441D-9D37-FA9E532EB914" dmnElementRef="_E5BB5538-B626-42D7-AFD2-94095CE89F3D">
+        <di:waypoint x="1076.5" y="480" />
+        <di:waypoint x="1036.5" y="286" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_319B6920-F5A6-4F99-A30D-3E58FD78DD54" dmnElementRef="_FECC88C2-6547-4DAA-99EF-3B201878EF2B">
+        <di:waypoint x="1192" y="247" />
+        <di:waypoint x="1133" y="253" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1277C580-30F2-4297-A60E-12EE773E96B3" dmnElementRef="_3C9BE817-01ED-49C4-8CC0-93A5C6403FD7">
+        <di:waypoint x="336.5" y="220" />
+        <di:waypoint x="676.5" y="66" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_77302478-FC74-45AC-8001-54EC97E76EA7" dmnElementRef="_02DF9B5C-B8E3-4D4F-8479-754E380FBE31">
+        <di:waypoint x="616.5" y="220" />
+        <di:waypoint x="676.5" y="66" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_6FA6E12A-ACEF-4955-B809-CAE7BF64C7AB" dmnElementRef="_80FA1B8A-AFCA-4F18-A856-1BAF5CE314E8">
+        <di:waypoint x="796.5" y="340" />
+        <di:waypoint x="676.5" y="66" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_4E07923A-D5B5-4F71-A8F3-7ADBCA277C18" dmnElementRef="_F1EC9125-8D7C-48CC-B2F4-475FC8DB5F81">
+        <di:waypoint x="1036.5" y="220" />
+        <di:waypoint x="676.5" y="66" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_E6A657A8-3328-426C-9C4B-D0EC49E18CAE" dmnElementRef="_7699CE47-9650-4C13-9B0A-E42F33F8465D" sourceElement="_58B2160F-C016-490C-9E04-FE46C511B0F0" targetElement="_41C36311-3DB4-42AE-B555-6C1983201B9B">
+        <di:waypoint x="1189" y="733" />
+        <di:waypoint x="2120" y="80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_DB08B4AD-5544-4B55-B99D-0C6990E4EF26" dmnElementRef="_D5E96046-9143-4203-88EA-0BE40826863C" sourceElement="_A2946795-7794-4218-9A7C-F3FE6B0EBAC0" targetElement="_41C36311-3DB4-42AE-B555-6C1983201B9B">
+        <di:waypoint x="1700" y="740" />
+        <di:waypoint x="2120" y="80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1D374A52-54AC-431F-980D-1897E4B222A6" dmnElementRef="_9539B789-C087-4536-A4ED-B2197384FA76" sourceElement="_41C36311-3DB4-42AE-B555-6C1983201B9B" targetElement="_94BA70FD-F876-4E9A-B103-13F82F740317">
+        <di:waypoint x="2120" y="20" />
+        <di:waypoint x="2120" y="-80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_FA39D11D-1D43-4A6A-896C-76CA2A681FB8" dmnElementRef="_393773EC-6888-465B-A8F5-31949CAEA6AC" sourceElement="_FD137335-C8FD-4E41-A410-449CD4DE708D" targetElement="_94BA70FD-F876-4E9A-B103-13F82F740317">
+        <di:waypoint x="680" y="0" />
+        <di:waypoint x="2120" y="-80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_0A1940EA-0AF1-416D-835B-0AB7101A0C97" dmnElementRef="_F2D3AE5A-6C4B-4A04-B447-9D011D633D28" sourceElement="_B6F52F7E-2FD2-4253-BFB4-3384FFF9FEB0" targetElement="_F7BA55EA-6A65-440D-8916-B363155CC312">
+        <di:waypoint x="-460" y="720" />
+        <di:waypoint x="-420" y="-80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_4F5A0B50-36E1-485C-AE69-85A60A921D64" dmnElementRef="_233DD60A-11AF-4BDB-9E4A-0BD562E05A6C" sourceElement="_623B356E-ABC6-4C09-8F46-617CF0F44312" targetElement="_F7BA55EA-6A65-440D-8916-B363155CC312">
+        <di:waypoint x="-180" y="-110" />
+        <di:waypoint x="-320" y="-110" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_5ACF673A-438D-402B-A419-BC674A6D7B3F" dmnElementRef="_E715ECC3-EDC7-41D1-963C-43683320DF01" sourceElement="_C5653414-BFDD-4CAB-BB2E-2410DAFFD8C3" targetElement="_F7BA55EA-6A65-440D-8916-B363155CC312">
+        <di:waypoint x="-60" y="740" />
+        <di:waypoint x="-420" y="-80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D751A5E3-9FA9-46E2-ADDC-4A9606BCBD5E" dmnElementRef="_6256929B-D246-4E30-84A1-F0A0EDD54B31" sourceElement="_CDDC98A8-120C-4F3E-BE45-8A36500482BB" targetElement="_F7BA55EA-6A65-440D-8916-B363155CC312">
+        <di:waypoint x="420" y="740" />
+        <di:waypoint x="-420" y="-80" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
